@@ -1,0 +1,28 @@
+# Xcode
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+
+# Build
+build/
+DerivedData/
+*.o
+*.d
+
+# Packages
+.build/
+Packages/
+Package.resolved
+*.xcworkspace/xcshareddata/swiftpm/
+
+# CocoaPods
+Pods/
+*.xcworkspace
+
+# SPM
+.swiftpm/
+
+# macOS
+.DS_Store
+*.swp

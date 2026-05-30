@@ -188,8 +188,7 @@ struct SensingView: View {
         let sanitize = { (s: String) in s.replacingOccurrences(of: "/", with: "-") }
         let fileName = "\(session.studentID)_\(sanitize(session.objectType))_\(sanitize(session.material))_\(session.recordingTimestamp)"
 
-        // 1. 햅틱 엔진을 먼저 warm-up — 녹음 세션 활성화 이전에 엔진 오디오 세션 확보
-        try? hapticManager.warmUp()
+        hapticManager.warmUp()
 
         // 2. 녹음 시작
         guard let url = recorderManager.startRecording(fileName: fileName) else {

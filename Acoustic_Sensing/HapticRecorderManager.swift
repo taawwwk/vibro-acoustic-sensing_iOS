@@ -22,9 +22,8 @@ class HapticManager: ObservableObject {
         }
     }
 
-    // 녹음 시작 전에 미리 호출해 엔진이 안정된 상태로 대기하게 함
-    func warmUp() throws {
-        try engine?.start()
+    func warmUp() {
+        try? engine?.start()
     }
 
     // engine.start()를 호출하지 않음 — 녹음 세션 방해 방지
@@ -79,5 +78,6 @@ class RecorderManager: NSObject, ObservableObject, AVAudioRecorderDelegate {
     func stopRecording() {
         audioRecorder?.stop()
         isRecording = false
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 }
